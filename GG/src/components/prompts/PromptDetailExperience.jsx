@@ -18,8 +18,9 @@ import PromptEngagementBar from '@/components/prompts/PromptEngagementBar';
 import { isSupportedAspectRatio, withAspectRatio } from '@/lib/prompt-ratio';
 
 const ratios = ['4:5', '1:1', '9:16', '16:9'];
-const PROMPT_DOWNLOAD_AD_URL =
-  'https://www.profitableratecpmnetwork.com/pmt5e56gz?key=c433458f9dd94e39887fc85f64194aa2';
+// The Download button previously redirected visitors to an Adsterra direct-link
+// ad after the download started. That redirect was removed for the Google
+// AdSense review (28 Nov 2026) — downloads must never route through an ad.
 
 const ratioIcons = {
   '4:5': (
@@ -324,13 +325,6 @@ export default function PromptDetailExperience({
                 <a
                   href={imageUrl || '#'}
                   download={title ? `${title.replace(/\s+/g, '-').toLowerCase()}.jpg` : undefined}
-                  onClick={() => {
-                    if (imageUrl) {
-                      window.setTimeout(() => {
-                        window.location.assign(PROMPT_DOWNLOAD_AD_URL);
-                      }, 500);
-                    }
-                  }}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:border-white/[0.11] dark:bg-white/[0.035] dark:text-[#dfe5ed] dark:hover:border-[#ff6b35]/50 dark:hover:bg-[#ff6b35]/[0.08] dark:hover:text-white"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
