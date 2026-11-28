@@ -5,7 +5,7 @@ import CookieSettingsButton from '@/components/CookieSettingsButton';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
-const LAST_UPDATED = 'November 11, 2026';
+const LAST_UPDATED = 'November 28, 2026';
 
 const sections = [
   {
@@ -75,8 +75,16 @@ const sections = [
     title: '6. Advertising disclosures',
     content: (
       <>
-        <p>AQPrompts may load Adsterra Native Banners in the homepage feed, selected blog articles, and below the main copy button on prompt detail pages. Adsterra display banners may appear after the fifth and tenth prompts in the prompt library and below prompt detail images. These advertising scripts load only after a visitor grants optional advertising consent. No ad tag is loaded when advertising consent is absent or rejected. AdSense ads are not part of this test.</p>
+        <p>AQPrompts may load Adsterra Native Banners in the homepage feed, selected blog articles, and below the main copy button on prompt detail pages. Adsterra display banners may appear after the fifth and tenth prompts in the prompt library and below prompt detail images. These advertising scripts load only after a visitor grants optional advertising consent. No ad tag is loaded when advertising consent is absent or rejected.</p>
         <p>When enabled, Adsterra may process technical, device, approximate-location, and usage information such as IP address, browser/device details, page context, and ad interactions to deliver, limit, and measure ads. The native banner script loads asynchronously after advertising consent. Review <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noreferrer">Adsterra’s Privacy Policy</a>. Users can change their choice at any time using Cookie Settings.</p>
+        <p>AQPrompts also uses Google AdSense to serve ads. Third party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to your website or other websites.</p>
+        <p>Google&apos;s use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.</p>
+        <p>
+          Users may opt out of personalized advertising by visiting{' '}
+          <a href="https://www.google.com/settings/ads" target="_blank" rel="noreferrer">Ads Settings</a>. Alternatively, users can
+          opt out of some third-party vendors&apos; use of cookies for personalized advertising by visiting{' '}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer">www.aboutads.info</a>.
+        </p>
       </>
     ),
   },

@@ -10,7 +10,7 @@ import { buildStaticPageMetadata, buildStaticPageSchema } from '@/lib/metadata';
 export const dynamic = 'force-static';
 export const revalidate = false;
 
-const LAST_UPDATED = 'November 11, 2026';
+const LAST_UPDATED = 'November 28, 2026';
 
 export function generateMetadata() {
   return buildStaticPageMetadata('cookiePolicy');
@@ -41,6 +41,16 @@ export default function CookiePolicyPage() {
           approximate-location, and usage data to deliver and measure ads. Review the{' '}
           <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="font-bold text-[#c2410c] hover:underline">
             Adsterra Privacy Policy
+          </a>.
+          {' '}AQPrompts also uses Google AdSense for advertising. Third party vendors, including Google, use cookies to serve ads based on a
+          user&apos;s prior visits to this website or other websites, and Google&apos;s use of advertising cookies enables it and its partners to
+          serve ads based on visits to this site and/or other sites on the Internet. Users may opt out of personalized advertising by visiting{' '}
+          <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="font-bold text-[#c2410c] hover:underline">
+            Ads Settings
+          </a>{' '}
+          or{' '}
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="font-bold text-[#c2410c] hover:underline">
+            www.aboutads.info
           </a>.
         </>
       ),
