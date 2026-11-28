@@ -1,4 +1,9 @@
 (() => {
+  // PAUSED for the Google AdSense review (28 Nov 2026): no Adsterra scripts are
+  // preloaded while this is true. Set it to false to re-enable the preloads.
+  const ADSTERRA_PAUSED = true;
+  if (ADSTERRA_PAUSED) return;
+
   const consentKey = 'aqprompts_cookie_consent_v1';
   let consent;
 

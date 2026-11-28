@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { CONSENT_EVENT, hasConsent } from '@/lib/consent';
 import {
+  ADSTERRA_ENABLED,
   ADSTERRA_NATIVE_CONTAINER_ID,
   ADSTERRA_NATIVE_SCRIPT_ID,
   ADSTERRA_NATIVE_SCRIPT_URL,
@@ -25,7 +26,7 @@ export default function AdsterraNativeBanner({ className = '' }) {
   }, []);
 
   useEffect(() => {
-    if (!advertisingAllowed) return undefined;
+    if (!ADSTERRA_ENABLED || !advertisingAllowed) return undefined;
 
     const container = containerRef.current;
     if (!container) return undefined;
@@ -83,7 +84,7 @@ export default function AdsterraNativeBanner({ className = '' }) {
     };
   }, [advertisingAllowed]);
 
-  if (!advertisingAllowed) return null;
+  if (!ADSTERRA_ENABLED || !advertisingAllowed) return null;
 
   if (!hasAdContent) return null;
 

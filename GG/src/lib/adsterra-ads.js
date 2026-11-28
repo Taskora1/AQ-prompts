@@ -1,3 +1,9 @@
+// PAUSED for the Google AdSense review (28 Nov 2026): while this is false, no
+// Adsterra script, preload or ad redirect runs anywhere on the site, even for
+// visitors who granted advertising consent. Set it back to true to re-enable
+// Adsterra after the AdSense review is complete.
+export const ADSTERRA_ENABLED = false;
+
 export const ADSTERRA_NATIVE_DOMAIN = 'https://pl29777486.profitableratecpmnetwork.com';
 export const ADSTERRA_NATIVE_KEY = '08e364828f4f82ab5fed9cb95b8ebe2b';
 export const ADSTERRA_NATIVE_SCRIPT_ID = 'adsterra-native-banner-script';
