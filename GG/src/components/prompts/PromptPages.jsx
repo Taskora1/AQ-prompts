@@ -16,6 +16,7 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import PromptDetailExperience, { PromptVariationCard } from '@/components/prompts/PromptDetailExperience';
+import PromptAveroPromo from '@/components/prompts/PromptAveroPromo';
 import PromptFeedbackSection from '@/components/prompts/PromptFeedbackSection';
 import DailySecretPrompt from '@/components/prompts/DailySecretPrompt';
 import PromptListingClient from '@/components/prompts/PromptListingClient';
@@ -330,6 +331,7 @@ export function PromptDetailPageServer({ prompt, allPrompts }) {
           <p className="px-0 py-2 text-center text-[12px] leading-5 text-[#9ca3af] dark:text-[#6b7280]">
             {mediaDisclosure}
           </p>
+          <PromptAveroPromo />
         </PromptDetailExperience>
 
         {prompt.intro ? (
