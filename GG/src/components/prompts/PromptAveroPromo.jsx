@@ -20,6 +20,7 @@ export const PROMPT_AVERO_SAMPLE_PDF_PATH =
 export default function PromptAveroPromo() {
   return (
     <aside
+      data-prompt-avero-promo="1"
       aria-labelledby="prompt-avero-promo-title"
       className="mt-1 rounded-b-2xl border-t border-white/[0.08] bg-[#111118] px-4 pb-4 pt-4 text-[#F9FAFB] sm:px-5"
     >
