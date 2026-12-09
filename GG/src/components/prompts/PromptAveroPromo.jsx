@@ -1,15 +1,12 @@
-import Script from 'next/script';
-
 // Prompt Avero product promotion for prompt detail pages.
 // Rendered inside the black image container, directly below the example
 // image caption, as part of the React tree so it also appears on SPA
 // navigation (list -> detail), not only on direct page loads.
 //
 // Purchase destination: the owner's Gumroad referral link.
-// gumroad.js opens Gumroad's checkout overlay on this page, only when the
-// CTA is clicked (never on page load). target="_blank" stays as a fallback
-// if the script fails to load. The free sample PDF is served from
-// /public/downloads/.
+// The CTA opens that link in a new tab. No Gumroad overlay script is
+// loaded, so no checkout popup opens on this page. The free sample PDF
+// is served from /public/downloads/.
 
 export const PROMPT_AVERO_PURCHASE_URL =
   'https://gumroad.com/a/820840803/tvrwnn';
@@ -44,8 +41,6 @@ export default function PromptAveroPromo() {
       aria-labelledby="prompt-avero-promo-title"
       className="relative mt-2 overflow-hidden rounded-2xl border border-[#ff7a1a]/70 bg-[#11141b] px-3.5 py-3 text-[#F9FAFB] sm:px-4 sm:py-3.5"
     >
-      <Script src="https://gumroad.com/js/gumroad.js" strategy="lazyOnload" />
-
       <p className="inline-flex rounded-full bg-gradient-to-r from-[#ff8a00] to-[#ff6a00] px-2.5 py-1 text-[9px] font-extrabold uppercase leading-none tracking-[0.08em] text-[#161006]">
         Prompt pack by Prompt Avero
       </p>
@@ -80,7 +75,7 @@ export default function PromptAveroPromo() {
           href={PROMPT_AVERO_PURCHASE_URL}
           target="_blank"
           rel="sponsored noopener noreferrer"
-          aria-label="Buy the 111 Curated AI Image Prompt Pack for $7.70 on Gumroad (opens the Gumroad checkout popup on this page)"
+          aria-label="Buy the 111 Curated AI Image Prompt Pack for $7.70 on Gumroad (opens in a new tab)"
           className="flex min-h-[40px] min-w-0 flex-[1.25] items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#ff8a00] to-[#ff5f00] px-2 py-2 text-center text-[13px] font-extrabold text-[#171006] transition duration-150 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb25e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#11141b] active:brightness-95 sm:text-sm"
         >
           <CartIcon />
