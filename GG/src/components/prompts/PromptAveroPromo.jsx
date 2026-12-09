@@ -5,14 +5,15 @@
 //
 // Purchase destination: the owner's Gumroad referral link.
 // The CTA opens that link in a new tab. No Gumroad overlay script is
-// loaded, so no checkout popup opens on this page. The free sample PDF
-// is served from /public/downloads/.
+// loaded, so no checkout popup opens on this page. The free button
+// opens the owner's free-sample page instead of downloading a PDF:
+// https://promptavero.imgprompts.workers.dev/111-ai-image-prompts/
 
 export const PROMPT_AVERO_PURCHASE_URL =
   'https://gumroad.com/a/820840803/tvrwnn';
 
-export const PROMPT_AVERO_SAMPLE_PDF_PATH =
-  '/downloads/prompt-avero-5-free-sample-prompts.pdf';
+export const PROMPT_AVERO_FREE_URL =
+  'https://promptavero.imgprompts.workers.dev/111-ai-image-prompts/';
 
 function CartIcon() {
   return (
@@ -83,9 +84,10 @@ export default function PromptAveroPromo() {
         </a>
 
         <a
-          href={PROMPT_AVERO_SAMPLE_PDF_PATH}
-          download="prompt-avero-5-free-sample-prompts.pdf"
-          aria-label="Download 5 free sample prompts as a PDF"
+          href={PROMPT_AVERO_FREE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open the free sample prompts page (opens in a new tab)"
           className="flex min-h-[40px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#697386] bg-transparent px-2 py-2 text-center text-[12px] font-bold text-white transition duration-150 hover:border-[#9aa5b8] hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb25e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#11141b] sm:text-[13px]"
         >
           <GiftIcon />
