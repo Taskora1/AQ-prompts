@@ -121,22 +121,8 @@ export default function RootLayout({ children }) {
       translate="no"
     >
       <head>
-        {/* Google AdSense verification/loader code (added 2026-11-28 for the
-            AdSense application; publisher pub-1410678626356648). */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1410678626356648"
-          crossOrigin="anonymous"
-        />
         <style dangerouslySetInnerHTML={{ __html: LOADER_INLINE_CSS }} />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
-        {/* Ad bootstrap is lazyOnload, not afterInteractive: it only preloads
-            ad scripts for consented users, and those high-priority preloads
-            competed with the LCP image and CSS on slow connections.
-            lazyOnload runs it after window load, so ads still work for
-            consented users (they are below the fold) without touching the
-            critical path. */}
-        <Script src="/scripts/ad-preload-bootstrap.js" strategy="lazyOnload" />
         {gscVerify ? <meta name="google-site-verification" content={gscVerify} /> : null}
         {bingVerify ? <meta name="msvalidate.01" content={bingVerify} /> : null}
         {pinterestVerify ? <meta name="p:domain_verify" content={pinterestVerify} /> : null}
