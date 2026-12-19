@@ -26,9 +26,9 @@ function updateGoogleConsent(consent) {
   };
   window.gtag('consent', 'update', {
     analytics_storage: consent.analytics ? 'granted' : 'denied',
-    ad_storage: consent.advertising ? 'granted' : 'denied',
-    ad_user_data: consent.advertising ? 'granted' : 'denied',
-    ad_personalization: consent.advertising ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
   });
 }
 
@@ -94,11 +94,6 @@ const categories = [
     key: 'analytics',
     title: 'Analytics',
     description: 'Allows Google Analytics and Microsoft Clarity to measure site usage and improve pages.',
-  },
-  {
-    key: 'advertising',
-    title: 'Advertising',
-    description: 'Allows Adsterra native banners on the homepage, selected blog articles, and prompt detail pages, plus Adsterra display banners in the prompt library and below prompt detail images. The provider may process technical and usage data to deliver and measure ads.',
   },
   {
     key: 'preferences',
@@ -300,17 +295,13 @@ export default function CookieConsentManager({ gaId = '', clarityId = '' }) {
                 <Link href="/cookie-policy" className="text-[#c2410c] underline-offset-4 hover:underline dark:text-[#ff9a73]">
                   Cookie Policy
                 </Link>
-                <span aria-hidden="true">·</span>
-                <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-[#c2410c] underline-offset-4 hover:underline dark:text-[#ff9a73]">
-                  Adsterra Privacy
-                </a>
               </div>
             </div>
           </div>
           <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
             <button
               type="button"
-              onClick={() => commit({ necessary: true, analytics: true, advertising: true, preferences: true })}
+              onClick={() => commit({ necessary: true, analytics: true, advertising: false, preferences: true })}
               className="min-h-10 rounded-full border border-[#ff6b35] bg-[#ff6b35] px-2.5 text-[11px] font-black text-white transition hover:bg-[#e85d28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c2410c] focus-visible:ring-offset-2 sm:text-sm"
             >
               Accept all
