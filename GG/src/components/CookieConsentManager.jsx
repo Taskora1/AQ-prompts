@@ -98,7 +98,7 @@ const categories = [
   {
     key: 'advertising',
     title: 'Advertising',
-    description: 'Allows Adsterra native banners on the homepage, selected blog articles, and prompt detail pages, plus Adsterra display banners in the prompt library and below prompt detail images. The provider may process technical and usage data to deliver and measure ads.',
+    description: 'Advertising is currently disabled on this site. No ad scripts load, even if this choice is enabled.',
   },
   {
     key: 'preferences',

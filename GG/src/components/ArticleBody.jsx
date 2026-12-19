@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo } from 'react';
-import AdsterraNativeBanner from '@/components/AdsterraNativeBanner';
 import {
   AI_EDITED_DISCLOSURE,
   AI_GENERATED_DISCLOSURE,
@@ -145,9 +144,6 @@ function preparePromptGalleryParts(parts) {
         promptCard: true,
       });
       promptCount += 1;
-      if (promptCount === 3) {
-        prepared.push({ type: 'article-ad', key: `${part.key}-adsterra-slot` });
-      }
     }
 
     if (heading) {
@@ -174,10 +170,9 @@ function preparePromptGalleryParts(parts) {
 function prepareArticleParts(parts) {
   const prepared = [];
   let headingCount = 0;
-  let adInserted = false;
 
   parts.forEach((part) => {
-    if (part.type !== 'html' || adInserted) {
+    if (part.type !== 'html') {
       prepared.push(part);
       return;
     }
@@ -197,14 +192,12 @@ function prepareArticleParts(parts) {
           articleSegment: true,
         });
       }
-      prepared.push({ type: 'article-ad', key: `${part.key}-adsterra-slot` });
       prepared.push({
         ...part,
         key: `${part.key}-after-ad`,
         content: fromHeading,
         articleSegment: true,
       });
-      adInserted = true;
       return;
     }
 
@@ -280,18 +273,14 @@ export default function ArticleBody({ html, className = '', promptGallery = fals
   if (!html) return null;
 
   const hasImages = parts.some((part) => part.type === 'image');
-  const hasArticleAd = renderedParts.some((part) => part.type === 'article-ad');
 
-  if (!hasImages && !hasArticleAd) {
+  if (!hasImages) {
     return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
   }
 
   return (
     <div className={className}>
       {renderedParts.map((part) => {
-        if (part.type === 'article-ad') {
-          return <AdsterraNativeBanner key={part.key} />;
-        }
 
         if (part.type === 'prompt-heading') {
           return (
