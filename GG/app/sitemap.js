@@ -96,7 +96,7 @@ export default async function sitemap() {
 
   for (const prompt of prompts) {
     if (!prompt?.slug) continue;
-    entries.push(entry(getPromptUrl(prompt), prompt.createdAt || prompt.updatedAt, {
+    entries.push(entry(getPromptUrl(prompt), prompt.updatedAt || prompt.createdAt, {
       changeFrequency: 'monthly',
       priority: 0.6,
     }));
