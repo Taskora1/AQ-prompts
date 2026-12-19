@@ -13,13 +13,10 @@ import {
   Tag,
 } from 'lucide-react';
 import { useCopyGate } from '@/components/CopyGate';
-import AdsterraNativeBanner from '@/components/AdsterraNativeBanner';
 import PromptEngagementBar from '@/components/prompts/PromptEngagementBar';
 import { isSupportedAspectRatio, withAspectRatio } from '@/lib/prompt-ratio';
 
 const ratios = ['4:5', '1:1', '9:16', '16:9'];
-const PROMPT_DOWNLOAD_AD_URL =
-  'https://www.profitableratecpmnetwork.com/pmt5e56gz?key=c433458f9dd94e39887fc85f64194aa2';
 
 const ratioIcons = {
   '4:5': (
@@ -211,7 +208,6 @@ export default function PromptDetailExperience({
           <div className="grid gap-4 p-3 sm:gap-5 sm:p-5 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:gap-8 lg:p-6">
             <div ref={previewRef} className="min-w-0 rounded-[22px] border border-white/[0.12] bg-[#10151d] p-2 shadow-[0_18px_45px_rgba(0,0,0,0.22)] sm:p-2.5">
               {children}
-              <AdsterraNativeBanner className="prompt-detail-adsterra-native-slot" />
             </div>
 
             <div className="min-w-0 flex flex-col justify-center py-3 sm:px-2 lg:px-4 lg:py-7">
@@ -322,13 +318,6 @@ export default function PromptDetailExperience({
                 <a
                   href={imageUrl || '#'}
                   download={title ? `${title.replace(/\s+/g, '-').toLowerCase()}.jpg` : undefined}
-                  onClick={() => {
-                    if (imageUrl) {
-                      window.setTimeout(() => {
-                        window.location.assign(PROMPT_DOWNLOAD_AD_URL);
-                      }, 500);
-                    }
-                  }}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:border-white/[0.11] dark:bg-white/[0.035] dark:text-[#dfe5ed] dark:hover:border-[#ff6b35]/50 dark:hover:bg-[#ff6b35]/[0.08] dark:hover:text-white"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
