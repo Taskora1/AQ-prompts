@@ -7,6 +7,8 @@ Disallow: /promptshe-trial
 Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
+Disallow: /oauth/
+Disallow: /authorize
 Disallow: /?q=
 Disallow: /?sort=
 Disallow: /?filter=
@@ -28,7 +30,6 @@ Disallow: /blog?tag=
 Disallow: /admin?
 Disallow: /admin/prompts?
 Disallow: /admin/blog?
-Disallow: /tools/ai-image-prompts/favorites
 
 User-agent: Mediapartners-Google
 Allow: /
