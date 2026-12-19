@@ -1002,46 +1002,6 @@ body.has-sticky-bottom-ad {
     display: contents;
   }
 
-  .adsterra-native-slot {
-    min-height: 17.5rem;
-    margin: 2rem auto;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: var(--bg-card);
-    padding: 0.75rem;
-  }
-
-  .adsterra-native-slot .article-adsterra-label {
-    margin: 0 0 0.5rem;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.25rem;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
-  .adsterra-native-slot .article-adsterra-container {
-    min-height: 15rem;
-    width: 100%;
-  }
-
-  .home-adsterra-slot {
-    display: block;
-    width: 100%;
-    aspect-ratio: auto;
-    min-height: 15rem;
-    margin: 0;
-    background: var(--bg-secondary);
-  }
-
-  .home-adsterra-slot .article-adsterra-container {
-    min-height: 15rem;
-    height: auto;
-  }
-
   [data-theme="dark"] .prompt-feed-card {
     border-color: var(--border-color);
     background-color: var(--bg-card);
@@ -1054,79 +1014,6 @@ body.has-sticky-bottom-ad {
 
   [data-theme="dark"] .prompt-feed-card > button {
     background-color: #20212b;
-  }
-
-  .adsterra-feed-slot {
-    grid-column: span 2;
-    display: flex;
-    width: 100%;
-    min-width: 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: var(--bg-card);
-    padding: 0.75rem;
-  }
-
-  .adsterra-feed-slot .article-adsterra-label {
-    margin: 0 0 0.5rem;
-    color: var(--text-secondary);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.25rem;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
-  .adsterra-feed-container {
-    max-width: 100%;
-    overflow: hidden;
-  }
-
-  .adsterra-feed-slot--468x60 {
-    grid-column: auto;
-    margin-top: 0.75rem;
-    padding: 0.5rem;
-  }
-
-  .adsterra-feed-slot--468x60 .adsterra-feed-container {
-    width: 100% !important;
-  }
-
-  .adsterra-feed-container iframe {
-    max-width: 100%;
-  }
-
-  .prompt-detail-adsterra-slot {
-    margin-inline: auto;
-    max-width: 100%;
-    background: #10151d;
-  }
-
-  .prompt-detail-adsterra-slot .article-adsterra-label {
-    color: #aeb7c4;
-  }
-
-  .prompt-detail-adsterra-native-slot {
-    min-height: 17.5rem;
-    margin: 1rem 0 0;
-    overflow: hidden;
-    border-color: rgba(255, 255, 255, 0.07);
-    background: rgba(255, 255, 255, 0.025);
-    padding: 0.625rem;
-  }
-
-  .prompt-detail-adsterra-native-slot .article-adsterra-label {
-    color: rgba(174, 183, 196, 0.72);
-  }
-
-  .prompt-detail-adsterra-native-slot .article-adsterra-container {
-    min-height: 15rem;
-    width: 100%;
   }
 
   .article-prose .article-copy-button:hover,
