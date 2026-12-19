@@ -118,7 +118,7 @@ export default function RootLayout({ children }) {
         <link rel="alternate" type="application/rss+xml" title="AQPrompts New Blog Posts" href="/feed.xml" />
         <link rel="alternate" type="application/rss+xml" title="AQPrompts Pinterest Blog Feed" href="/pinterest-feed.xml" />
         <Script src="/scripts/theme-init.js" strategy="beforeInteractive" />
-        <Script src="/scripts/consent-mode-defaults.js" strategy="beforeInteractive" />
+        <Script src="/scripts/consent-mode-defaults.js" strategy="afterInteractive" />
       </head>
       <body className="xl:pb-0" suppressHydrationWarning>
         <a className="skip-link" href="#main-content">
