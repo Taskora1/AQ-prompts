@@ -75,9 +75,13 @@ export const metadata = {
     creator: '@AQPrompts',
   },
   icons: {
-    icon: [{ url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' }],
-    shortcut: '/favicon-32x32.png',
-    apple: '/aqprompts-logo-icon.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
   verification: {
     ...(gscVerify ? { google: gscVerify } : {}),
