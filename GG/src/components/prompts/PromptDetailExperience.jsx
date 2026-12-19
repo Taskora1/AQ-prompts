@@ -13,14 +13,10 @@ import {
   Tag,
 } from 'lucide-react';
 import { useCopyGate } from '@/components/CopyGate';
-import AdsterraNativeBanner from '@/components/AdsterraNativeBanner';
 import PromptEngagementBar from '@/components/prompts/PromptEngagementBar';
 import { isSupportedAspectRatio, withAspectRatio } from '@/lib/prompt-ratio';
 
 const ratios = ['4:5', '1:1', '9:16', '16:9'];
-// The Download button previously redirected visitors to an Adsterra direct-link
-// ad after the download started. That redirect was removed for the Google
-// AdSense review (28 Nov 2026) — downloads must never route through an ad.
 
 const ratioIcons = {
   '4:5': (
@@ -214,7 +210,6 @@ export default function PromptDetailExperience({
           <div className="grid gap-4 p-3 sm:gap-5 sm:p-5 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:gap-8 lg:p-6">
             <div ref={previewRef} className="min-w-0 rounded-[22px] border border-white/[0.12] bg-[#10151d] p-2 shadow-[0_18px_45px_rgba(0,0,0,0.22)] sm:p-2.5">
               {children}
-              <AdsterraNativeBanner className="prompt-detail-adsterra-native-slot" />
             </div>
 
             <div className="min-w-0 flex flex-col justify-center py-3 sm:px-2 lg:px-4 lg:py-7">
