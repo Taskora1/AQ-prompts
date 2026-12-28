@@ -1,4 +1,4 @@
-import { getPublishedBlogPostsForFeed } from '@/lib/blog-db';
+import { getPublishedBlogPostsForSitemap } from '@/lib/blog-db';
 import {
   getPublishedPromptSitemapRowsSlim,
   getPromptUrl,
@@ -83,7 +83,7 @@ export default async function sitemap() {
     }),
     getPublishedPromptSitemapRowsSlim(),
     // Read published posts from Neon (slim — sitemap only needs slug + dates, no content columns)
-    getPublishedBlogPostsForFeed(),
+    getPublishedBlogPostsForSitemap(),
   ]);
 
   for (const author of authors) {
