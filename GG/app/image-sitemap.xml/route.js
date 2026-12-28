@@ -8,7 +8,12 @@ import {
 import { buildImageSitemapXml } from '@/lib/image-sitemap-xml';
 import { getSitemapImageUrls } from '@/lib/sitemap-image-urls';
 
-export const revalidate = 600;
+// force-dynamic: build ke waqt D1 binding nahi hota, is liye static/ISR
+// generation purani Neon copy parhti hai (33 blogs, wedding gayab) aur wohi
+// adhoora feed/sitemap cache mein jam jata hai. Runtime par har request
+// D1 se tamam published blogs parhegi; CDN cache headers phir bhi 600s ke
+// hain, is liye origin par bojh mehdood rahega.
+export const dynamic = 'force-dynamic';
 
 const CANONICAL_ORIGIN = 'https://www.aqprompts.com';
 
@@ -38,7 +43,7 @@ export async function GET() {
       status: 200,
       headers: {
         'Content-Type': 'application/xml; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600',
+        'Cache-Control': 'public, max-age=3600, s-maxage=600, stale-while-revalidate=3600',
       },
     });
   } catch (error) {
