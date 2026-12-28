@@ -447,7 +447,14 @@ export async function getHomepageBlogPosts() {
 }
 
 export async function getPublishedBlogPostsForFeed() {
-  const result = await getPgPool().query(`
+  // content_html har post ka bara hota hai. Ek hi query mein tamam published
+  // posts mangwane par jawab adhoora aa raha tha (42 mein se sirf 33 posts,
+  // wedding samait 9 gayab), jabke slim listing query tamam deti hai.
+  // Is liye chhote batches mein parho taake koi published post na chute.
+  const BATCH = 8;
+  const rows = [];
+  for (let offset = 0; ; offset += BATCH) {
+    const result = await getPgPool().query(`
     SELECT
       slug,
       title,
@@ -463,10 +470,14 @@ export async function getPublishedBlogPostsForFeed() {
     FROM blog_posts
     WHERE status = 'published'
       AND slug <> ALL($1::text[])
-    ORDER BY updated_at DESC NULLS LAST, publish_date DESC NULLS LAST
-  `, [REDIRECTED_BLOG_POST_SLUGS]);
+    ORDER BY updated_at DESC NULLS LAST, publish_date DESC NULLS LAST, slug ASC
+    LIMIT $2 OFFSET $3
+  `, [REDIRECTED_BLOG_POST_SLUGS, BATCH, offset]);
+    rows.push(...result.rows);
+    if (result.rows.length < BATCH) break;
+  }
 
-  return result.rows.map((row) => ({
+  return rows.map((row) => ({
     slug: row.slug,
     title: row.title,
     excerpt: row.excerpt || '',
@@ -476,6 +487,29 @@ export async function getPublishedBlogPostsForFeed() {
     contentHtml: row.content_html || '',
     category: row.category || 'Creator Growth',
     tags: Array.isArray(row.tags) ? row.tags : [],
+    publishDate: toISODate(row.publish_date),
+    updatedAt: row.updated_at || '',
+  }));
+}
+
+// Sitemap ko content_html nahi chahiye. Slim query tamam published posts
+// deti hai, heavy feed query par sitemap nirbhar nahi rahega.
+export async function getPublishedBlogPostsForSitemap() {
+  const result = await getPgPool().query(`
+    SELECT
+      slug,
+      featured_image,
+      publish_date::text AS publish_date,
+      updated_at::text AS updated_at
+    FROM blog_posts
+    WHERE status = 'published'
+      AND slug <> ALL($1::text[])
+    ORDER BY updated_at DESC NULLS LAST, publish_date DESC NULLS LAST, slug ASC
+  `, [REDIRECTED_BLOG_POST_SLUGS]);
+
+  return result.rows.map((row) => ({
+    slug: row.slug,
+    featuredImage: row.featured_image || '',
     publishDate: toISODate(row.publish_date),
     updatedAt: row.updated_at || '',
   }));
