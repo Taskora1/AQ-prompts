@@ -27,6 +27,18 @@ import {
 
 const DEFAULT_AUTHOR = 'Abdul Qudoos';
 
+// One-page SEO title/meta test approved 2026-12-28 (Fix 5). Only this slug is
+// overridden; content, H1, URL and prompts are unchanged. Rollback: remove
+// this entry (or revert the PR) and redeploy.
+const BLOG_SEO_TITLE_TEST_OVERRIDES = {
+  'chatgpt-vs-gemini-for-image-generation-which-is-better-15-prompts': {
+    title: 'Gemini vs ChatGPT for AI Images: Which Wins? 15 Free Prompts (2026) | AQPrompts',
+    description:
+      'Gemini or ChatGPT for AI images? See which wins on realism, faces, text and free limits, with 15 free copy-and-paste prompts to try in both.',
+  },
+};
+
+
 export const staticPageMetadata = {
   home: {
     path: '/',
@@ -356,9 +368,10 @@ export async function buildBlogPostMetadata(slug) {
     const neonPost = await getCachedBlogPostBySlug(slug);
     const post = neonPost || (await fetchPostBySlug(slug))?.post;
     if (!post) throw new Error('Post not found');
+    const seoOverride = BLOG_SEO_TITLE_TEST_OVERRIDES[post.slug];
     return buildMetadata({
-      title: getPostTitle(post),
-      description: getPostDescription(post),
+      title: seoOverride?.title || getPostTitle(post),
+      description: seoOverride?.description || getPostDescription(post),
       path: `/blog/${post.slug}`,
       canonical: post.canonicalUrl || `/blog/${post.slug}`,
       image: post.coverImage || post.featuredImage,
