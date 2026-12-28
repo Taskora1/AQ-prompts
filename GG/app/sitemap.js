@@ -8,7 +8,7 @@ import {
 import { listAuthorSitemapRows } from '@/lib/author-profiles-db';
 import { formatSitemapLastModified } from '@/lib/sitemap-date';
 
-export const revalidate = 86400;
+export const revalidate = 600;
 
 const CANONICAL_ORIGIN = 'https://www.aqprompts.com';
 

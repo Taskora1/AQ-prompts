@@ -75,6 +75,17 @@ function pinGuid(url, image, index) {
   return `${url}#pin-${index + 1}-${name}`;
 }
 
+// Feed date: publish_date purani ho sakti hai (post aaj publish, date pehle ki).
+// Pinterest/RSS naya item pubDate se pehchanta hai, is liye jo date baad ki ho
+// (publish ya last update) wahi feed date banti hai, warna purana-date wala
+// naya post feed mein neeche dab jata hai.
+function postFeedDate(post) {
+  const dates = [post?.publishDate || post?.date, post?.updatedAt]
+    .map((value) => normalizeDate(value)?.getTime() || 0)
+    .filter(Boolean);
+  return dates.length ? new Date(Math.max(...dates)) : null;
+}
+
 export async function getNewBlogFeedPosts() {
   // RSS feed only uses title/slug/dates — slim query avoids content/content_html/content_text
   const posts = await getPublishedBlogPostsForFeed();
@@ -82,8 +93,8 @@ export async function getNewBlogFeedPosts() {
   return posts
     .filter((post) => post?.slug)
     .sort((a, b) => {
-      const dateA = normalizeDate(a.publishDate || a.date || a.updatedAt)?.getTime() || 0;
-      const dateB = normalizeDate(b.publishDate || b.date || b.updatedAt)?.getTime() || 0;
+      const dateA = postFeedDate(a)?.getTime() || 0;
+      const dateB = postFeedDate(b)?.getTime() || 0;
       return dateB - dateA;
     });
 }
@@ -109,7 +120,7 @@ async function getBlogFeedItems() {
   const items = [];
   for (const post of posts) {
     const url = absoluteUrl(`/blog/${post.slug}`);
-    const pubDate = normalizeDate(post.publishDate || post.date || post.updatedAt) || new Date();
+    const pubDate = postFeedDate(post) || new Date();
     const base = {
       url,
       category: post.category || 'AI Prompts',

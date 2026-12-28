@@ -463,7 +463,7 @@ export async function getPublishedBlogPostsForFeed() {
     FROM blog_posts
     WHERE status = 'published'
       AND slug <> ALL($1::text[])
-    ORDER BY publish_date DESC NULLS LAST, updated_at DESC
+    ORDER BY updated_at DESC NULLS LAST, publish_date DESC NULLS LAST
   `, [REDIRECTED_BLOG_POST_SLUGS]);
 
   return result.rows.map((row) => ({
