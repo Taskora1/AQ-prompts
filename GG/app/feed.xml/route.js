@@ -1,7 +1,6 @@
 import { buildBlogRssFeed, feedResponse } from '@/lib/blog-feed';
 
-export const dynamic = 'force-static';
-export const revalidate = false;
+export const revalidate = 600;
 
 export async function GET() {
   const xml = await buildBlogRssFeed({
