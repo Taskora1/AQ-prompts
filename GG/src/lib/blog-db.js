@@ -454,6 +454,8 @@ export async function getPublishedBlogPostsForFeed() {
   const BATCH = 8;
   const rows = [];
   for (let offset = 0; ; offset += BATCH) {
+    // LIMIT/OFFSET inline integers: parameter ke tor par bhejne se Neon
+    // driver type infer nahi kar pata aur regeneration fail ho jati hai.
     const result = await getPgPool().query(`
     SELECT
       slug,
@@ -471,8 +473,8 @@ export async function getPublishedBlogPostsForFeed() {
     WHERE status = 'published'
       AND slug <> ALL($1::text[])
     ORDER BY updated_at DESC NULLS LAST, publish_date DESC NULLS LAST, slug ASC
-    LIMIT $2 OFFSET $3
-  `, [REDIRECTED_BLOG_POST_SLUGS, BATCH, offset]);
+    LIMIT ${BATCH} OFFSET ${offset}
+  `, [REDIRECTED_BLOG_POST_SLUGS]);
     rows.push(...result.rows);
     if (result.rows.length < BATCH) break;
   }
