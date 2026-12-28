@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { getPublishedBlogPostsForFeed } from '@/lib/blog-db';
+import { getPublishedBlogPostsForSitemap } from '@/lib/blog-db';
 import {
   getPublishedPromptSitemapRows,
   getPromptUrl,
@@ -8,7 +8,7 @@ import {
 import { buildImageSitemapXml } from '@/lib/image-sitemap-xml';
 import { getSitemapImageUrls } from '@/lib/sitemap-image-urls';
 
-export const revalidate = 86400;
+export const revalidate = 600;
 
 const CANONICAL_ORIGIN = 'https://www.aqprompts.com';
 
@@ -16,7 +16,7 @@ export async function GET() {
   try {
     const [prompts, posts] = await Promise.all([
       getPublishedPromptSitemapRows(),
-      getPublishedBlogPostsForFeed(),
+      getPublishedBlogPostsForSitemap(),
     ]);
 
     const pages = [
