@@ -19,7 +19,8 @@ const BLOG_TAG = 'blog-posts';
 const BLOG_LISTING_PATH = '/blog';
 const SITEMAP_PATH = '/sitemap.xml';
 const IMAGE_SITEMAP_PATH = '/image-sitemap.xml';
-const RSS_PATH = '/rss.xml';
+const RSS_PATH = '/feed.xml';
+const PINTEREST_FEED_PATH = '/pinterest-feed.xml';
 const HOME_PATH = '/';
 const AUTHOR_PATH = '/author/abdul-qudoos';
 
@@ -50,6 +51,7 @@ export function revalidateBlogContent(action, slug) {
 
   // 4. Invalidate the RSS feed
   revalidatePath(RSS_PATH);
+  revalidatePath(PINTEREST_FEED_PATH);
 
   // 5. Invalidate using tag for any components that use it
   revalidateTag(BLOG_TAG, 'max');
@@ -86,5 +88,6 @@ export function revalidateBlogListing() {
   revalidatePath(SITEMAP_PATH);
   revalidatePath(IMAGE_SITEMAP_PATH);
   revalidatePath(RSS_PATH);
+  revalidatePath(PINTEREST_FEED_PATH);
   revalidateTag(BLOG_TAG, 'max');
 }
