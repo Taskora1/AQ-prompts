@@ -13,7 +13,8 @@ import ResponsiveImage from '../components/ResponsiveImage';
 import NewsletterSignup from '../components/NewsletterSignup';
 import useScrollReveal from '../hooks/use-scroll-reveal';
 
-// Category shown(post) {
+// Category used for filter/search.
+function getDisplayCategory(post) {
   const category = String(post?.category || '').trim();
   return category || 'AI Prompts';
 }
