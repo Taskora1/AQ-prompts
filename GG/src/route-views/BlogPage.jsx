@@ -3,64 +3,19 @@
 import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Search, ArrowRight, ArrowUp, Grid, List, Clock, User } from 'lucide-react';
+import { Search, ArrowUp, Grid, List } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../components/ui/card';
-import { Badge } from '../components/ui/badge';
+import { Card, CardTitle } from '../components/ui/card';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ResponsiveImage from '../components/ResponsiveImage';
 import NewsletterSignup from '../components/NewsletterSignup';
 import useScrollReveal from '../hooks/use-scroll-reveal';
-import { formatStableDate } from '../lib/utils';
 
-// Real date for a post, in priority order. publishDate/date come from the
-// blog_posts.publish_date column; createdAt is the row's creation timestamp.
-// Returns null when the post has no date at all: callers render no date
-// rather than a made-up one (there used to be a hardcoded '2026-03-01'
-// fallback here, which would have shown "1 March 2026" for a dateless post).
-function getPostDate(post) {
-  if (!post) return null;
-  return post.publishDate || post.date || post.createdAt || post.created_at || null;
-}
-
-function PostDate({ post, className }) {
-  const date = getPostDate(post);
-  if (!date) return null;
-  return <span className={className}>{formatStableDate(date)}</span>;
-}
-
-// Category shown on every card. The data layer already defaults a missing
-// category, but a blank/whitespace-only value can still slip through (that
-// is how cards ended up with no category label at all), so the list never
-// renders a card without one. 'AI Prompts' is the generic fallback: it is
-// the category of the large majority of posts.
-function getDisplayCategory(post) {
+// Category shown(post) {
   const category = String(post?.category || '').trim();
   return category || 'AI Prompts';
-}
-
-function getAuthorName(post) {
-  return String(post?.author || post?.authorMeta?.name || 'Abdul Qudoos').trim() || 'Abdul Qudoos';
-}
-
-function getAuthorUrl(post) {
-  if (post?.authorMeta?.authorUrl) return post.authorMeta.authorUrl;
-  if (post?.authorMeta?.slug) return `/author/${post.authorMeta.slug}`;
-  return '/author/abdul-qudoos';
-}
-
-function AuthorByline({ post, className }) {
-  return (
-    <Link
-      href={getAuthorUrl(post)}
-      className={`inline-flex items-center gap-1 hover:text-primary hover:underline ${className || ''}`}
-    >
-      <User className="h-3.5 w-3.5" aria-hidden="true" />
-      By {getAuthorName(post)}
-    </Link>
-  );
 }
 
 // Fixed back-to-top control: appears once the list has been scrolled, so
@@ -245,7 +200,8 @@ const BlogPage = ({ initialPosts = [] }) => {
                   <h2 className="reveal text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-2">Featured Article</h2>
                 <div className="section-divider" />
                 </div>
-                <Card className="reveal-card card-premium overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-[1.02]">
+                <Link href={`/blog/${featuredPost.slug}`} aria-label={featuredPost.title} className="block">
+                <Card className="reveal-card card-premium overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-[1.01] group">
                   <div className="md:grid md:grid-cols-2">
                     <div className="w-full">
                       <ResponsiveImage
@@ -260,34 +216,14 @@ const BlogPage = ({ initialPosts = [] }) => {
                         sizes="(min-width: 768px) 50vw, 100vw"
                       />
                     </div>
-                    <div className="p-8 flex flex-col justify-center">
-                      <Badge className="w-fit mb-4 bg-primary hover:bg-primary/90">
-                        {getDisplayCategory(featuredPost)}
-                      </Badge>
-                      <CardTitle className="text-xl sm:text-2xl mb-4 line-clamp-3">
+                    <div className="p-3 flex items-center">
+                      <CardTitle className="text-[15px] leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                         {featuredPost.title}
                       </CardTitle>
-                      <CardDescription className="text-base text-[var(--text-secondary)] mb-6 line-clamp-4">
-                        {featuredPost.excerpt || featuredPost.description || 'Read practical social media growth strategies and useful content ideas.'}
-                      </CardDescription>
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
-                          <AuthorByline post={featuredPost} />
-                          <PostDate post={featuredPost} />
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="h-4 w-4" />
-                            {featuredPost.readingTime || 5} min read
-                          </span>
-                        </div>
-                        <Button asChild variant="default" className="rounded-full">
-                          <Link href={`/blog/${featuredPost.slug}`} aria-label={`Read full article: ${featuredPost.title}`}>
-                            Read Full Article <ArrowRight className="ml-2 w-4 h-4" />
-                          </Link>
-                        </Button>
-                      </div>
                     </div>
                   </div>
                 </Card>
+                </Link>
               </div>
             </section>
           )}
@@ -307,11 +243,11 @@ const BlogPage = ({ initialPosts = [] }) => {
               </div>
 
               {loading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {Array.from({ length: 9 }).map((_, index) => (
                     <Card key={`skeleton-${index}`} className="overflow-hidden">
                       <div className="aspect-video w-full bg-[#f9fafb] dark:bg-[#111118] animate-pulse" />
-                      <div className="p-8">
+                      <div className="p-3">
                         <div className="h-4 bg-[#e5e7eb] dark:bg-[#1a1a2e] rounded mb-2 w-3/4" />
                         <div className="h-4 bg-[#e5e7eb] dark:bg-[#1a1a2e] rounded mb-4 w-full" />
                         <div className="h-4 bg-[#e5e7eb] dark:bg-[#1a1a2e] rounded w-2/3" />
@@ -331,58 +267,30 @@ const BlogPage = ({ initialPosts = [] }) => {
                   </Button>
                 </div>
               ) : viewMode === 'grid' ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {visiblePosts.map((post, index) => (
                     <React.Fragment key={post.slug}>
-                      <Card className="reveal-card card-premium overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-105 group">
+                      <Link href={`/blog/${post.slug}`} aria-label={post.title} className="block h-full">
+                      <Card className="reveal-card card-premium overflow-hidden h-full hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] group">
                       <div className="w-full">
                         <ResponsiveImage
                           src={post.image || post.coverImage || post.featuredImage || '/images/prompts/cinematic-sunset-beach-portrait.webp'}
                           alt={post.featuredImageAltText || post.title}
                           className="w-full"
-                          // No priority here: only the Featured image above is
-                          // the LCP element. This first grid card sits below
-                          // the fold (under Featured + the section heading),
-                          // so an eager high-priority fetch only competes
-                          // with the Featured image on Slow 4G.
                           loading="lazy"
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                           preserveAspect
                           responsiveCloudinary
                           disableHoverZoom
                         />
                         </div>
-                        <CardHeader>
-                          <Badge className="w-fit mb-2 bg-primary hover:bg-primary/90">
-                            {getDisplayCategory(post)}
-                          </Badge>
-                          <CardTitle className="text-xl line-clamp-3 group-hover:text-primary transition-colors">
+                        <div className="p-3">
+                          <CardTitle className="text-[15px] leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                             {post.title}
                           </CardTitle>
-                          <CardDescription className="text-sm text-[var(--text-secondary)]">
-                            <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
-                              <AuthorByline post={post} />
-                              <PostDate post={post} />
-                              <span className="inline-flex items-center gap-1">
-                                <Clock className="h-3.5 w-3.5" />
-                                {post.readingTime || 5} min read
-                              </span>
-                            </span>
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="text-[var(--text-secondary)] line-clamp-4">
-                            {post.excerpt || post.description || 'Read practical social media growth strategies and useful content ideas.'}
-                          </p>
-                        </CardContent>
-                        <CardFooter>
-                          <Button asChild variant="ghost" className="w-full text-primary hover:text-primary hover:bg-primary/10">
-                            <Link href={`/blog/${post.slug}`} aria-label={`Read full article: ${post.title}`}>
-                              Read Full Article <ArrowRight className="ml-2 w-4 h-4" />
-                            </Link>
-                          </Button>
-                        </CardFooter>
+                        </div>
                       </Card>
+                      </Link>
                     </React.Fragment>
                   ))}
                 </div>
@@ -411,52 +319,29 @@ const BlogPage = ({ initialPosts = [] }) => {
                 <div className="max-w-4xl mx-auto space-y-6">
                   {visiblePosts.map((post, index) => (
                     <React.Fragment key={post.slug}>
-                    <Card key={post.slug} className="reveal-card card-premium hover:shadow-lg transition-all duration-300 hover:border-primary/50">
-                      <div className="md:flex">
-                        <div className="md:w-1/3">
-                        <div className="w-full md:w-auto">
+                    <Link href={`/blog/${post.slug}`} aria-label={post.title} className="block">
+                    <Card className="reveal-card card-premium overflow-hidden hover:shadow-lg transition-all duration-300 hover:border-primary/50 group">
+                      <div className="flex">
+                        <div className="w-1/3 shrink-0">
                           <ResponsiveImage
                             src={post.image || post.coverImage || post.featuredImage || '/images/prompts/cinematic-sunset-beach-portrait.webp'}
                             alt={post.featuredImageAltText || post.title}
                             className="w-full"
-                            // Same as the grid view: only the Featured image
-                            // is priority. This card is below the fold.
                             loading="lazy"
-                            sizes="(max-width: 768px) 100vw, 33vw"
+                            sizes="(max-width: 768px) 33vw, 25vw"
                             preserveAspect
                             responsiveCloudinary
                             disableHoverZoom
                           />
-                          </div>
                         </div>
-                        <div className="md:w-2/3 p-6">
-                          <div className="flex flex-wrap items-center gap-2 mb-3">
-                            <Badge className="bg-primary hover:bg-primary/90">
-                              {getDisplayCategory(post)}
-                            </Badge>
-                            <AuthorByline post={post} className="text-sm text-[var(--text-secondary)]" />
-                            <PostDate post={post} className="text-sm text-[var(--text-secondary)]" />
-                            <span className="inline-flex items-center gap-1 text-sm text-[var(--text-secondary)]">
-                              <Clock className="h-3.5 w-3.5" />
-                              {post.readingTime || 5} min read
-                            </span>
-                          </div>
-                          <CardTitle className="text-xl mb-3 line-clamp-3 hover:text-primary transition-colors">
-                            <Link href={`/blog/${post.slug}`} className="hover:text-primary">
-                              {post.title}
-                            </Link>
+                        <div className="w-2/3 p-3 flex items-center">
+                          <CardTitle className="text-[15px] leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                            {post.title}
                           </CardTitle>
-                          <CardDescription className="text-base text-[var(--text-secondary)] mb-4 line-clamp-3">
-                            {post.excerpt || post.description || 'Read practical social media growth strategies and useful content ideas.'}
-                          </CardDescription>
-                          <Button asChild variant="ghost" className="text-primary hover:text-primary hover:bg-primary/10">
-                            <Link href={`/blog/${post.slug}`} aria-label={`Read full article: ${post.title}`}>
-                              Read Full Article <ArrowRight className="ml-2 w-4 h-4" />
-                            </Link>
-                          </Button>
                         </div>
                       </div>
                     </Card>
+                    </Link>
                     </React.Fragment>
                   ))}
                 </div>
