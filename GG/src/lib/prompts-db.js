@@ -1540,7 +1540,7 @@ async function queryHomepagePromptCards() {
           AND NULLIF(BTRIM(p.title), '') IS NOT NULL
           AND NULLIF(BTRIM(p.prompt), '') IS NOT NULL
           AND COALESCE(NULLIF(p.images ->> 0, ''), NULLIF(p.image, '')) IS NOT NULL
-        ORDER BY COALESCE(p.created_at::timestamptz, p.updated_at) DESC NULLS LAST, p.id ASC
+        ORDER BY COALESCE(p.created_at::timestamptz, p.updated_at) DESC NULLS LAST, p.id DESC
         LIMIT $1
       `,
       values: [HOMEPAGE_PROMPT_CARD_LIMIT, HOMEPAGE_NOINDEX_SLUGS],
