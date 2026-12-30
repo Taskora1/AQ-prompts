@@ -2,7 +2,7 @@ import { PromptListingPage } from '@/components/prompts/PromptPages';
 import { buildPromptCategoryMetadata } from '@/lib/metadata';
 import { getSlimPromptsByCategory, PROMPT_CATEGORIES } from '@/lib/prompts';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic'; // runtime D1, build reads stale Neon
 
 export function generateMetadata() {
   return buildPromptCategoryMetadata('celebrations');
