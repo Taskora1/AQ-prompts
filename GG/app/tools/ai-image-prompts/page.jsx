@@ -2,8 +2,7 @@ import { PromptListingPage } from '@/components/prompts/PromptPages';
 import { buildMetadata } from '@/lib/metadata';
 import { getPromptListingPagePayload, PROMPT_BASE_PATH } from '@/lib/prompts';
 
-export const dynamic = 'force-static';
-export const revalidate = false;
+export const revalidate = 3600;
 
 export async function generateMetadata() {
   const payload = await getPromptListingPagePayload();
