@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { HomeAboutCreator } from '@/components/home/HomeTrustSections';
 import PromptFeedCard from '@/components/home/PromptFeedCard';
+import NewYearBanner from '@/components/home/NewYearBanner';
 import JsonLd from '@/components/JsonLd';
 import { getCloudinaryResponsiveImage, optimizeCloudinaryUrl } from '@/lib/cloudinary-optimize';
 import { PROMPT_BASE_PATH, PROMPT_CATEGORIES } from '@/lib/prompt-constants';
@@ -150,6 +151,7 @@ export default function HomeLanding({
       <Header />
 
       <main id="main-content">
+        <NewYearBanner />
         <section className="relative overflow-hidden border-b border-[#e5e7eb] bg-white text-slate-950 dark:border-white/10 dark:bg-[#0a0a0f] dark:text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 py-7 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-16">
             <div className="min-w-0 text-center lg:text-left">
