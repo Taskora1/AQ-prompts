@@ -4,7 +4,9 @@ import { buildStaticPageMetadata, buildStaticPageSchema } from '@/lib/metadata';
 import { getHomepageBlogPosts } from '@/lib/blog-db';
 import { getHomepagePromptData } from '@/lib/prompts-db';
 
-export const revalidate = 3600; // 1h safety net — primary invalidation is on-demand via admin revalidatePath
+// force-dynamic: build-time prerender reads stale Neon (no D1 binding at
+// build), so newest D1-only prompts never showed in Fresh section.
+export const dynamic = 'force-dynamic';
 
 export function generateMetadata() {
   return buildStaticPageMetadata('home');
