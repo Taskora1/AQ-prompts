@@ -27,8 +27,8 @@ export async function GET() {
 
     return NextResponse.json(publicPayload, {
       headers: {
-        'Cache-Control': 'public, max-age=60, s-maxage=86400, stale-while-revalidate=86400',
-        'Vercel-CDN-Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=86400',
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=300',
+        'Vercel-CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=300',
       },
     });
   } catch {
