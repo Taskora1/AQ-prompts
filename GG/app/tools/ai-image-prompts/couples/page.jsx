@@ -4,7 +4,7 @@ import { getSlimPromptsByCategory, PROMPT_BASE_PATH, PROMPT_CATEGORIES } from '@
 
 const category = PROMPT_CATEGORIES.couples;
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic'; // runtime D1, build reads stale Neon
 
 export function generateMetadata() {
   return buildMetadata({
