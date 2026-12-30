@@ -148,10 +148,10 @@ export default function HomeLanding({
   return (
     <div className="min-h-screen bg-white text-slate-950 dark:bg-[#0a0a0f] dark:text-white">
       <JsonLd data={homepageFaqSchema} />
+      <NewYearBanner />
       <Header />
 
       <main id="main-content">
-        <NewYearBanner />
         <section className="relative overflow-hidden border-b border-[#e5e7eb] bg-white text-slate-950 dark:border-white/10 dark:bg-[#0a0a0f] dark:text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 py-7 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8 lg:py-16">
             <div className="min-w-0 text-center lg:text-left">
