@@ -85,7 +85,7 @@ export default function NewYearBanner() {
         @keyframes ny-float{0%,100%{transform:translateY(3px);opacity:.15}50%{transform:translateY(-5px);opacity:.75}}
         @keyframes ny-burst{0%,72%{opacity:0;transform:scale(.45)}82%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
         @media (max-width:900px){.ny-divider{display:none}.ny-tagline{order:3;flex-basis:100%}}
-        @media (max-width:560px){.ny-banner-inner{min-height:0;padding:10px 42px 11px;column-gap:10px}.ny-title{font-size:12.5px;letter-spacing:.1em}.ny-year{font-size:27px;vertical-align:-4px}.ny-tagline{font-size:12px;white-space:normal}.ny-cta{padding:7px 13px;font-size:12.5px}.ny-firework-left{left:14px}.ny-firework-right{right:42px}}
+        @media (max-width:560px){.ny-banner-inner{min-height:60px;max-height:64px;padding:5px 36px 6px;column-gap:8px;row-gap:1px}.ny-title{flex-basis:100%;font-size:11px;letter-spacing:.09em;line-height:1}.ny-year{font-size:22px;margin-left:5px;vertical-align:-3px}.ny-tagline{order:2;flex:1 1 auto;flex-basis:auto;font-size:10.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.ny-cta{order:3;padding:4px 10px;font-size:11px;gap:4px}.ny-close{right:4px;width:28px;height:28px;font-size:18px}.ny-firework-left{left:10px}.ny-firework-right{right:36px}}
         @media (prefers-reduced-motion:reduce){.ny-banner,.ny-year,.ny-cta,.ny-particle,.ny-firework{animation:none}.ny-cta{transition:none}}
       `}</style>
 
