@@ -4,8 +4,7 @@ import { getSlimPromptsByCategory, PROMPT_CATEGORIES } from '@/lib/prompts';
 
 const category = PROMPT_CATEGORIES.women;
 
-export const dynamic = 'force-static';
-export const revalidate = false;
+export const revalidate = 3600;
 
 export function generateMetadata() {
   return buildPromptCategoryMetadata('women');

@@ -4,8 +4,7 @@ import { getSlimPromptsByCategory, PROMPT_BASE_PATH, PROMPT_CATEGORIES } from '@
 
 const category = PROMPT_CATEGORIES.couples;
 
-export const dynamic = 'force-static';
-export const revalidate = false;
+export const revalidate = 3600;
 
 export function generateMetadata() {
   return buildMetadata({

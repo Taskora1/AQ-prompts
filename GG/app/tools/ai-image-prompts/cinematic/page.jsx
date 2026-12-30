@@ -2,8 +2,7 @@ import { PromptListingPage } from '@/components/prompts/PromptPages';
 import { buildPromptCategoryMetadata } from '@/lib/metadata';
 import { getSlimPromptsByCategory, PROMPT_CATEGORIES } from '@/lib/prompts';
 
-export const dynamic = 'force-static';
-export const revalidate = false;
+export const revalidate = 3600;
 
 export function generateMetadata() {
   return buildPromptCategoryMetadata('cinematic');

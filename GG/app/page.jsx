@@ -4,7 +4,7 @@ import { buildStaticPageMetadata, buildStaticPageSchema } from '@/lib/metadata';
 import { getHomepageBlogPosts } from '@/lib/blog-db';
 import { getHomepagePromptData } from '@/lib/prompts-db';
 
-export const revalidate = 86400; // 24h safety net — primary invalidation is on-demand via admin revalidatePath
+export const revalidate = 3600; // 1h safety net — primary invalidation is on-demand via admin revalidatePath
 
 export function generateMetadata() {
   return buildStaticPageMetadata('home');
