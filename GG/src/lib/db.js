@@ -615,10 +615,33 @@ async function runD1Transaction(queries) {
 // Dispatcher (shared by pool.query and client.query)
 // ---------------------------------------------------------------------------
 
+let d1ReadQuotaUntil = 0;
+
+function isD1QuotaError(error) {
+  return /exceeded D1's free tier|daily row read limit|7500/i.test(String(error?.message || error || ''));
+}
+
 async function runQuery(text, params = []) {
   const backend = await resolveDatabaseBackend();
-  if (backend === 'd1') return runD1Query(text, params);
-  return runNeonQuery(text, params);
+  if (backend !== 'd1') return runNeonQuery(text, params);
+  const isRead = commandFromText(text) === 'SELECT';
+  // D1 free-tier daily row-read limit: degrade reads to the Neon rollback
+  // copy instead of 500ing every runtime page. Writes stay on D1 (they
+  // fail honestly) so the two databases never diverge. Circuit-break
+  // for 10 minutes so each request does not re-hit the exhausted quota.
+  if (isRead && Date.now() < d1ReadQuotaUntil && getDatabaseUrl()) {
+    return runNeonQuery(text, params);
+  }
+  try {
+    return await runD1Query(text, params);
+  } catch (error) {
+    if (isRead && isD1QuotaError(error) && getDatabaseUrl()) {
+      d1ReadQuotaUntil = Date.now() + 10 * 60 * 1000;
+      console.error('[DB] D1 read quota exceeded, serving reads from Neon fallback:', error.message);
+      return runNeonQuery(text, params);
+    }
+    throw error;
+  }
 }
 
 function normalizeQueryArgs(args) {
@@ -729,3 +752,4 @@ export async function testDatabaseConnection() {
 export function getStaticGenerationCache() {
   return staticGenerationCache;
 }
+
