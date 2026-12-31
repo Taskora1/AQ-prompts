@@ -131,7 +131,10 @@ function getSqlClient() {
 }
 
 function commandFromText(text) {
-  const trimmed = String(text || '').trim();
+  // Strip line comments first: queries that start with a -- comment
+  // otherwise report no command, which broke read detection (and the
+  // D1-quota Neon read fallback) for the prompt listing query.
+  const trimmed = String(text || '').replace(/--[^\n]*/g, '').trim();
   const first = trimmed.match(/^([A-Za-z]+)/);
   if (!first) return '';
   const word = first[1].toUpperCase();
