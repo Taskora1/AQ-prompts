@@ -27,6 +27,11 @@ Disallow: /tools/ai-image-prompts?platform=
 Disallow: /blog?q=
 Disallow: /blog?category=
 Disallow: /blog?tag=
+Disallow: /blog?search=
+Disallow: /tools/ai-image-prompts?search=
+Disallow: /*?*utm_
+Disallow: /cdn-cgi/
+Disallow: /account/
 Disallow: /admin?
 Disallow: /admin/prompts?
 Disallow: /admin/blog?

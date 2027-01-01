@@ -380,8 +380,9 @@ export async function getPublishedBlogPostsSlim() {
       og_image, og_image_alt, keywords
     FROM blog_posts
     WHERE status = 'published'
+      AND slug <> ALL($1::text[])
     ORDER BY publish_date DESC NULLS LAST, created_at DESC
-  `);
+  `, [REDIRECTED_BLOG_POST_SLUGS]);
 
   const posts = result.rows.map(mapPostSlim);
   cachedSlimPublishedPosts = posts;

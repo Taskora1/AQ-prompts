@@ -12,6 +12,7 @@ export const metadata = buildMetadata({
   title: 'Secret Prompt Vault | AQPrompts',
   description: 'Unlock 34 exclusive AI image prompts by completing the daily discovery challenge on AQPrompts.',
   path: '/secret-prompts',
+  noIndex: true,
 });
 
 export default async function SecretPromptsPage() {
