@@ -33,7 +33,6 @@ const staticRoutes = [
   { route: '/author/abdul-qudoos', changeFrequency: 'monthly', priority: 0.6 },
   { route: '/blog', changeFrequency: 'weekly', priority: 0.7 },
   { route: PROMPT_BASE_PATH, changeFrequency: 'daily', priority: 0.9 },
-  { route: '/secret-prompts', changeFrequency: 'daily', priority: 0.7 },
 ];
 
 const promptCategoryRoutes = Object.values(PROMPT_CATEGORIES).map((category) => ({
