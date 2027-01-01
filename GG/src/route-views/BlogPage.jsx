@@ -121,6 +121,10 @@ const BlogPage = ({ initialPosts = [] }) => {
   // Only the first page of the list is rendered; the rest loads on demand.
   const visiblePosts = gridPosts.slice(0, visibleCount);
   const hasMorePosts = visibleCount < gridPosts.length;
+  // One count source for both labels: the featured post is part of
+  // filteredPosts, so include it in the shown count too. Otherwise the
+  // header says 48 found while the footer says "of 47".
+  const displayedPostsCount = visiblePosts.length + (showFeaturedSection ? 1 : 0);
   return (
     <>
 
@@ -353,7 +357,7 @@ const BlogPage = ({ initialPosts = [] }) => {
               {!loading && gridPosts.length > 0 && (
                 <div className="mt-10 text-center">
                   <p className="mb-4 text-sm text-[var(--text-secondary)]">
-                    Showing {visiblePosts.length} of {gridPosts.length} articles
+                    Showing {displayedPostsCount} of {filteredPosts.length} articles
                   </p>
                   {hasMorePosts && (
                     <Button
