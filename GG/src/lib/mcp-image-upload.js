@@ -4,11 +4,11 @@ const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const MAX_BASE64_LENGTH = 4 * Math.ceil(MAX_IMAGE_BYTES / 3);
 const ALLOWED_FORMATS = 'jpg,png,webp';
 // Same approved Cloudinary overlay watermark as the admin upload route
-// (Variant A badge: logo + "AQPROMPTS" + "www.aqprompts.com", 24% of the
+// (Variant A badge: logo + "AQPROMPTS" + "www.aqprompts.com", 13% of the
 // image width, bottom-right, 20 px margin, 92% opacity). Applied by
 // Cloudinary at upload time — no sharp, which cannot run on Workers.
 const WATERMARK_TRANSFORMATION =
-  'l_aqprompts:watermark-badge,c_scale,fl_relative,w_0.24,o_92/fl_layer_apply,g_south_east,x_20,y_20';
+  'l_aqprompts:watermark-badge,c_scale,fl_relative,w_0.13,o_92/fl_layer_apply,g_south_east,x_20,y_20';
 const WATERMARK_CONTEXT = 'aqprompts_watermark=v1';
 const IMAGE_TYPES = {
   'image/jpeg': {

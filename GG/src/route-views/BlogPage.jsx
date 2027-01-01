@@ -205,9 +205,9 @@ const BlogPage = ({ initialPosts = [] }) => {
                   <h2 className="reveal text-2xl sm:text-3xl font-bold text-[var(--text-primary)] mb-2">Featured Article</h2>
                 <div className="section-divider" />
                 </div>
-                <Link href={`/blog/${featuredPost.slug}`} aria-label={featuredPost.title} className="block">
+                <Link href={`/blog/${featuredPost.slug}`} aria-label={featuredPost.title} className="block max-w-3xl mx-auto">
                 <Card className="reveal-card card-premium overflow-hidden hover:shadow-2xl transition-all duration-300 hover:scale-[1.01] group">
-                  <div className="md:grid md:grid-cols-2">
+                  <div>
                     <div className="w-full">
                       <ResponsiveImage
                         src={featuredPost.image || featuredPost.coverImage || featuredPost.featuredImage || '/images/prompts/cinematic-sunset-beach-portrait.webp'}
@@ -218,10 +218,10 @@ const BlogPage = ({ initialPosts = [] }) => {
                         preserveAspect
                         responsiveCloudinary
                         disableHoverZoom
-                        sizes="(min-width: 768px) 50vw, 100vw"
+                        sizes="(min-width: 768px) 768px, 100vw"
                       />
                     </div>
-                    <div className="p-3 flex items-center">
+                    <div className="p-3 text-center">
                       <CardTitle className="text-[15px] leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                         {featuredPost.title}
                       </CardTitle>
