@@ -18,10 +18,10 @@ const WATERMARK_CONTEXT = 'aqprompts_watermark=v1';
 // The badge is a single transparent PNG uploaded once to Cloudinary as
 // `aqprompts/watermark-badge` (source: ~/workspace/your_files/aqprompts-watermark/).
 // No sharp: native modules cannot run on Cloudflare Workers, so Cloudinary
-// applies the watermark at upload time. Badge width is 24% of the image width
+// applies the watermark at upload time. Badge width is 13% of the image width
 // (fl_relative), bottom-right, 20 px margin, 92% opacity.
 const WATERMARK_TRANSFORMATION =
-  'l_aqprompts:watermark-badge,c_scale,fl_relative,w_0.24,o_92/fl_layer_apply,g_south_east,x_20,y_20';
+  'l_aqprompts:watermark-badge,c_scale,fl_relative,w_0.13,o_92/fl_layer_apply,g_south_east,x_20,y_20';
 
 export const runtime = 'nodejs';
 
