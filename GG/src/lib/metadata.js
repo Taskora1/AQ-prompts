@@ -438,6 +438,23 @@ export async function buildBlogListingJsonLd() {
   ];
 }
 
+
+function extractFaqsFromContent(content) {
+  const html = String(content || '');
+  const faqStart = html.search(/frequently asked questions/i);
+  if (faqStart < 0) return [];
+  const section = html.slice(faqStart);
+  const items = [];
+  const re = /<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
+  let m;
+  while ((m = re.exec(section)) && items.length < 10) {
+    const strip = (v) => v.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const question = strip(m[1]); const answer = strip(m[2]);
+    if (question && answer) items.push({ question, answer });
+  }
+  return items;
+}
+
 export async function buildBlogPostJsonLd(slug, postOverride = null) {
   // Reuse the already-fetched post when the page has it; otherwise fall back to
   // the cached/remote query path without changing blog metadata semantics.
@@ -464,7 +481,7 @@ export async function buildBlogPostJsonLd(slug, postOverride = null) {
       { name: post.title, item: `/blog/${post.slug}` },
     ]),
     buildArticleSchema(post),
-    buildFaqSchema(faqs || post.faqs),
+    buildFaqSchema(faqs?.length ? faqs : (post.faqs?.length ? post.faqs : extractFaqsFromContent(post.content))),
   ].filter(Boolean);
 }
 
