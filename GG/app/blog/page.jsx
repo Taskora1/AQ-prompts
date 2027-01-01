@@ -14,10 +14,10 @@ import { getCloudinaryResponsiveImage, optimizeCloudinaryUrl } from '@/lib/cloud
 // head and the browser starts the image fetch ~1s earlier.
 // The srcSet/sizes MUST match ResponsiveImage exactly (same helper, same
 // defaults, same sizes string) or the browser downloads the image twice.
-const FEATURED_IMAGE_SIZES = '(min-width: 768px) 50vw, 100vw';
+const FEATURED_IMAGE_SIZES = '(min-width: 768px) 672px, 100vw';
 const FEATURED_IMAGE_FALLBACK = '/images/prompts/cinematic-sunset-beach-portrait.webp';
 
-export const revalidate = 86400; // 24h safety net — primary invalidation is on-demand via revalidateBlogContent
+export const revalidate = 300; // 5m — layout/content changes must become visible quickly; on-demand invalidation still primary
 
 export function generateMetadata() {
   return buildStaticPageMetadata('blog');
