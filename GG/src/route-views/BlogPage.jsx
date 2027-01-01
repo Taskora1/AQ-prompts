@@ -248,7 +248,7 @@ const BlogPage = ({ initialPosts = [] }) => {
               </div>
 
               {loading ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-4">
                   {Array.from({ length: 9 }).map((_, index) => (
                     <Card key={`skeleton-${index}`} className="overflow-hidden">
                       <div className="aspect-video w-full bg-[#f9fafb] dark:bg-[#111118] animate-pulse" />
@@ -272,7 +272,7 @@ const BlogPage = ({ initialPosts = [] }) => {
                   </Button>
                 </div>
               ) : viewMode === 'grid' ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-4">
                   {visiblePosts.map((post, index) => (
                     <React.Fragment key={post.slug}>
                       <Link href={`/blog/${post.slug}`} aria-label={post.title} className="block h-full">
@@ -283,14 +283,14 @@ const BlogPage = ({ initialPosts = [] }) => {
                           alt={post.featuredImageAltText || post.title}
                           className="w-full"
                           loading="lazy"
-                          sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                           preserveAspect
                           responsiveCloudinary
                           disableHoverZoom
                         />
                         </div>
-                        <div className="p-3">
-                          <CardTitle className="text-[15px] leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                        <div className="px-3 py-2.5">
+                          <CardTitle className="text-sm sm:text-[15px] leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                             {post.title}
                           </CardTitle>
                         </div>
